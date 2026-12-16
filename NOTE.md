@@ -2,7 +2,7 @@
 
 **Author:** Panu Horsmalahti  
 **Date:** 16 December 2026  
-**Status:** Preliminary research proposal. Finite-field algebra and small-instance checks are included, but the full rank-4 generalization of Zhang's proof and cost bounds remains an open proof obligation (Section 5.1); not peer-reviewed.
+**Status:** Preliminary research proposal with a [conditional rank-four argument](RANK4_REDUCTION.md). The reduction and the upstream analytic estimates await independent review.
 
 ## Abstract
 
@@ -13,7 +13,7 @@ T=\pi_p-1=(A-1)I+BJ,\qquad |A|,|B|=O(\sqrt p),
 ```
 
 reduces the number of quotient/interval factors from $`d`$ to $`d/2+O(1)`$ while preserving scalar coverage, digit dimension, all $`Y`$-powers, frequencies, node counts, and memory.
-Under the rank-4 generalization of Zhang's bounds, this would yield
+Under the component estimates detailed in Section 5.1, the proposed bound is
 
 ```math
 T\le D_*\bigl(Y^{10}+Y^6 n^{d/4}\bigr),
@@ -28,7 +28,7 @@ optimized at $`d\sim\sqrt{24n/\log_2 n}`$ with leading constant
 
 instead of $`\sqrt{12}`$.
 
-This is a **proposed** candidate improvement: the finite algebra and small-field checks below support the construction, but the complete asymptotic proof still requires establishing the rank-4 generalizations listed in Section 5.1. It applies **only** to the stated ordinary $`j=0`$ / $`j=1728`$ curve families under the odd-block and admissibility hypotheses below, and is conditional on Zhang's Theorem 1.2 framework. It does not improve generic-curve ECDLP, does not give a practical attack, does not give $`O(n^{1/3})`$, and has not been formalized in Lean.
+Section 5.1 links a proposed proof of this reduction. It applies **only** to the stated ordinary $`j=0`$ / $`j=1728`$ curve families under the odd-block and admissibility hypotheses below, and is conditional on Zhang's Theorem 1.2 framework. It does not improve generic-curve ECDLP, does not give a practical attack, does not give $`O(n^{1/3})`$, and has not been formalized in Lean.
 
 ---
 
@@ -202,7 +202,7 @@ T_0=0,\ T_1,\ldots,T_t=T,\qquad \Delta_h=T_{h+1}-T_h\in\{d_hI,\ d_hJ\},
 \tag{3.1}
 ```
 
-where the $`d_h`$ are nonzero odd integers prime to $`p`$ (we include $`p\nmid Y`$, hence $`p\nmid d_h`$, among the standing hypotheses; exceptional $`p\mid Y`$ inputs use Zhang's $`p`$-primary treatment or an alternative prime-to $`p`$ radix), and the endpoint $`T=(A-1)I+BJ`$ is obtained by expanding $`A-1`$ and $`B`$ in base $`Y`$, splitting each nonzero even digit $`c`$ into $`(c-1)+1`$, and concatenating pure $`I`$ and pure $`J`$ increments. Digits may be negative; the telescope below works for an arbitrary finite ordering of increments.
+where the $`d_h`$ are nonzero odd integers prime to $`p`$ (we include $`p\nmid Y`$, hence $`p\nmid d_h`$, among the standing hypotheses; since $`Y<p`$ eventually, bounded exceptions use enumeration), and the endpoint $`T=(A-1)I+BJ`$ is obtained by expanding $`A-1`$ and $`B`$ in base $`Y`$, splitting each nonzero even digit $`c`$ into $`(c-1)+1`$, and concatenating pure $`I`$ and pure $`J`$ increments. Digits may be negative; the telescope below works for an arbitrary finite ordering of increments.
 
 Let $`e=e_1`$ and
 
@@ -251,7 +251,7 @@ W_{Jw}=M_J(w)W_w
 \tag{3.6}
 ```
 
-follows from the degree-1 automorphism $`\phi`$ and net covariance: $`M_J(w)`$ is a product of fixed nonzero field bases raised to integer quadratic exponents in $`w`$. For rank 4, these are the finite set of fixed $`W`$-values at the small indices supplied by the $`J`$-matrix columns and pairwise sums; for rank 2 the factor is an explicit sign times $`\beta^{1-D_w}`$.
+follows from the degree-1 automorphism $`\phi`$ and net covariance: $`M_J(w)`$ is a product of fixed nonzero field bases raised to integer quadratic exponents in $`w`$. In both ranks the column and pair factors are multiplied by $`\beta^{1-D_w}`$ as detailed in the reduction.
 
 If $`d_h=a_hY^j`$ with $`0<|a_h|<Y`$ odd, Zhang's composition identity gives
 
@@ -263,7 +263,7 @@ C_{|d_h|,v}
 
 which contains at most $`j+1`$ scalar quotient factors $`C_{b,w}`$ with $`b\le Y`$.
 
-Dividing (3.3) by $`W_v`$ in the universal function field yields the regularized gate
+Dividing (3.3) by $`W_v`$ in the function field of the paired locus for nonzero indices yields the regularized gate
 
 ```math
 \Omega_{\rm CM}(v)
@@ -279,7 +279,7 @@ where $`\Gamma_h(v)=1`$ for scalar steps and $`M_J(d_hv)`$ for $`J`$-steps. The 
 
 ### 3.2 Support and admissibility
 
-The following support argument is conditional on the rank-4 admissibility and regularization obligations stated in Section 5.1. Assume the standard Zhang odd-block and admissibility hypotheses: the $`2`$- and $`p`$-primary components have been removed; $`P,Q`$ lie in the remaining odd block; $`P`$ has large odd order with $`2P\ne O`$ (for example prime order $`r`$); the columns $`P,\phi(P),Q,\phi(Q)`$ have distinct admissible $`x`$-coordinates and nonzero ordinates, and the finitely many fixed small-index net bases occurring in (3.5) are nonzero.
+See Section 5.1 for the local argument. Assume the standard Zhang odd-block and admissibility hypotheses: the $`2`$- and $`p`$-primary components have been removed; $`P,Q`$ lie in the remaining odd block; $`P`$ has large odd order with $`2P\ne O`$ (for example prime order $`r`$); the columns $`P,\phi(P),Q,\phi(Q)`$ have distinct admissible $`x`$-coordinates and nonzero ordinates, and the finitely many fixed small-index net bases occurring in (3.5) are nonzero.
 
 Under these hypotheses:
 
@@ -298,33 +298,33 @@ Under these hypotheses:
 
   has a finite nonzero limit. Since $`P`$ has odd order $`>2`$, $`R_{Tv+2e}=2P\ne O`$, and all intermediate $`p_j\ne0`$. Therefore the right side of (3.8) is nonzero and $`\Omega_{\rm CM}(v)\ne0`$.
 
-At $`v=0`$, $`W_v=0`$ identically and (3.8) is read by polynomial continuation; the endpoint quotient $`W_{Tv}/W_v`$ at $`v=0`$ equals $`(A-1)+B\beta=-1`$. The proof uses the paired-column locus; it does not assert that $`W_v`$ and $`W_{Tv}`$ vanish simply in arbitrary off-locus deformations or in all inseparable index directions in characteristic $`p`$. The etale property of $`\alpha_0`$ at $`O`$ is the correct replacement for a naive "simple zero" argument.
+At $`v=0`$ evaluate the left side directly as in the reduction, Section 2. The proof uses the paired-column locus; it does not assert that $`W_v`$ and $`W_{Tv}`$ vanish simply in arbitrary off-locus deformations or in all inseparable index directions in characteristic $`p`$. The etale property of $`\alpha_0`$ at $`O`$ is the correct replacement for a naive "simple zero" argument.
 
 ### 3.3 Number of quotient factors
 
-Let $`m`$ be the number of base $`Y`$ places needed for the coefficients $`A-1,B`$, whose absolute values are $`O(\sqrt p)=2^{n/2+O(1)}`$. More precisely, $`p<2^{n-3}`$ and asymptotically $`\max(|A-1|,|B|)<2^{(n-1)/2}`$; since $`Y^d\ge B^a>2^n`$, we have $`\log_2Y>n/d`$, and hence
+Let $`m`$ be the number of base $`Y`$ places needed for the coefficients $`A-1,B`$, whose absolute values are $`O(\sqrt p)=2^{n/2+O(1)}`$. More precisely, $`p<2^{n-3}`$ and asymptotically $`1+\max(|A-1|,|B|)<2^{(n-1)/2}`$; since $`Y^d\ge A_{\rm rad}^{2a}+1>2^n`$, we have $`\log_2Y>n/d`$, and hence
 
 ```math
-m=\left\lceil\frac{\log_2\max(|A-1|,|B|)}{\log_2Y}\right\rceil
+m=\left\lceil\frac{\log_2(1+\max(|A-1|,|B|))}{\log_2Y}\right\rceil
  \le \left\lceil\frac{(n-1)d}{2n}\right\rceil
  \le \left\lceil\frac d2\right\rceil
  =\frac d2+O(1).
 ```
 
-(If a representation uses a digit at the top place $`m`$, the resulting $`+1`$ is already covered by the $`O(1)`$.) Thus every step has place $`j\le m-1`$ in the canonical expansion, and (3.7) gives
+Thus every step has place $`j\le m-1`$ in the canonical expansion, and (3.7) gives
 
 ```math
-h_1\le m=\left\lceil\frac d2\right\rceil\le \frac d2+1.
+h_1\le m\le \left\lceil\frac d2\right\rceil\le \frac d2+1.
 \tag{3.9}
 ```
 
-The total number of steps is $`O(m)=O(d)`$, so Zhang's bound $`h_0=O(d)`$ is preserved if the rank-4 term-list and height bounds carry over. The rank increases from 2 to 4, the gate is a sum of $`O(d)`$ terms, and the $`M_J`$ factors introduce $`O(1)`$ fixed external bases per term; conditional on the polynomial-time fixed-index evaluation and coefficient-height obligations in Section 5.1, all of these are absorbed in $`D_*=2^{O(\sqrt n)}`$, as are polynomial-time computations of $`A,B`$, the fixed net bases, and the column changes.
+The gate uses at most $`4m`$ steps and $`8m-1`$ ordinary factors per term, counting squares twice. Section 5.1 explains how the actual counts enter the cost.
 
 ---
 
 ## 4. Cost and parameter optimization
 
-For the $`j=0`$ and $`j=1728`$ families, assuming the rank-4 generalizations of Zhang's evaluation, admissibility, height, frequency, and complete cost bounds listed in Section 5.1, the query expression (3.8) has the same normal form and the same bounds on all quantities used by Zhang's clock as the published scalar gate, except
+Using the component estimates and the proposed reduction in Section 5.1, the clock has the same powers of $`Y`$ as in Zhang. The changed interval bound is
 
 ```math
 h_1\le \frac d2+O(1)\qquad\text{instead of}\qquad h_1\le d.
@@ -367,20 +367,20 @@ At $`\alpha=\sqrt{24}`$,
 \frac{10}{\sqrt{24}}=\frac{5}{\sqrt6}\approx2.04124<\sqrt6\approx2.44949.
 ```
 
-Thus, conditional on the rank-4 proof obligations in Section 5.1, the proposed leading constant is $`\sqrt{6}`$:
+The proposed conditional leading constant is $`\sqrt{6}`$
 
 ```math
 T\le L_q[1/2,\sqrt{6}]
 ```
 
-for ordinary prime-field curves with $`j=0`$ (respectively $`j=1728`$), under the stated hypotheses. Until those obligations are discharged, this is a conditional candidate bound rather than an established theorem.
+for ordinary prime-field curves with $`j=0`$ (respectively $`j=1728`$), under the stated hypotheses.
 
 ---
 
 ## 5. Scope, limitations, and non-claims
 
 * **Curve families:** ordinary prime-field curves $`y^2=x^3+b`$, $`p>3`$, $`p\equiv1\pmod3`$, $`b\ne0`$, and $`y^2=x^3+ax`$, $`p>3`$, $`p\equiv1\pmod4`$, $`a\ne0`$. Standard curves with $`j=0`$, such as secp256k1, belong to the first family as an asymptotic curve-family statement; no numerical claim for secp256k1 follows.
-* **Odd block/admissibility:** the $`2`$- and $`p`$-primary components are removed as in Zhang's reduction; in addition we assume $`p\nmid Y`$ for the base $`Y`$ step expansion (exceptional cases use the $`p`$-primary treatment/alternative radix). The columns $`P,\phi(P),Q,\phi(Q)`$ must be admissible and the finitely many fixed small-index net bases nonzero. These conditions are checked by finite tests: if a failed fixed-base/collision test produces a small relation with nonzero coefficient on $`Q`$, the logarithm is directly determined; otherwise the input falls under Zhang's finite exceptional/fallback handling.
+* **Odd block/admissibility:** the $`2`$- and $`p`$-primary components are removed as in Zhang's reduction; in addition we assume $`p\nmid Y`$ for the base $`Y`$ step expansion (bounded exceptions use enumeration). The columns $`P,\phi(P),Q,\phi(Q)`$ must be admissible and the finitely many fixed small-index net bases nonzero. Section 3 of the reduction gives a bounded target translation to enforce admissibility after the small-order scan.
 * **Conditional on Zhang's framework:** the proof uses Zhang's elliptic-net/theta/lifting/windows/cost pipeline, in particular Theorem 1.2 of the December 2026 preprint, which is an unreviewed, primarily AI-generated mathematical proof. This note changes only the gate/annihilator construction and its interval count; it does not independently verify the rest of Zhang's analytic machinery.
 * **General fixed CM:** we have not independently verified the extension to all fixed CM discriminants with an explicit $`\mathbb F_p`$-rational odd-degree endomorphism $`\phi`$ of degree $`D_0=O(1)`$; it is plausible via constant-degree covariance factors, but remains conditional. The algebraically checked core is the degree-1 automorphism case $`j=0,1728`$.
 * **No generic-curve improvement:** curves without the stated CM structure retain Zhang's published $`\sqrt{12}`$ bound.
@@ -389,23 +389,19 @@ for ordinary prime-field curves with $`j=0`$ (respectively $`j=1728`$), under th
 
 ---
 
-### 5.1 Open proof obligations for the proposed rank-4 generalization
+### 5.1 Conditional rank-four reduction
 
-The finite identities, small-field gate checks, and independent audits in this repository validate the algebraic construction on small instances. They do not prove that Zhang's full asymptotically analyzed pipeline, whose precomputation statements are formulated for nets of rank at most two, extends to the rank-4 paired-column construction at the same cost. The following obligations remain open and are the reason this note is labeled a proposal rather than a verified theorem:
+[Rank-four reduction to Zhang's sphere evaluator](RANK4_REDUCTION.md) gives the proposed proof. Section 1 replaces the rank-two parity argument. Section 2 handles covariance and zeros on the paired locus. Section 3 constructs admissible short columns and bounds the indices. Sections 4 and 5 track the frequency, node, storage and tape bounds. The reduction depends on the component arguments in Zhang v1, including numerical rounding and locality. Its correctness remains subject to review.
 
-1. **Polynomial-time fixed-index net evaluation at rank four.** Zhang's rank-at-most-two evaluation uses Ward recursion, memoization, and fixed base cases; a complete rank-4 analogue must be stated and proved, bounding all memoized states, degrees, and bit lengths for the fixed rank-4 columns and every required small fixed index (including the paired columns and the fixed bases appearing in $`M_J`$). The toy checks verify selected rank-4 values but do not establish a general polynomial-time rank-4 evaluator.
-2. **Admissible column transformations at rank four.** One must prove that the rank-4 change-of-variables formulas, the generalized paired-column Ward telescope, the exact nonvanishing hypotheses on all fixed small-index net bases, the collision/negation shift procedure, and the exceptional-input handling hold for every admissible input in the claimed range. The regularization on the paired-column locus must be shown to give the stated regular identity without hidden moving denominators.
-3. **Index-height and normal-form bounds.** One must prove that the external fixed-base monomials $`M_J(d_hv)`$ fit Zhang's allowed quadratic-exponent normal form with explicit coefficient bounds, that the rank-4 term list satisfies the claimed bounds on $`h_0`$, $`h_1`$, column count, coefficient heights, and total number of summands, and that the column changes preserve those bounds for all inputs in the reduction.
-4. **Frequency, memory, and node bounds.** The proofs of the frequency bound, shell/period tables, node count $`D_*Y^2`$, outer work $`D_*Y^8`$, live memory $`D_*Y^2`$ bits, lifting degree, CRT bounds, and sharp window bounds must be checked after the rank increase and after adding the external fixed-base factors. In particular, one must verify that no hidden factor changes the $`Y`$-powers or the number of interval conditions.
-5. **Complete computational cost model.** Finally, the rank-4 construction must be integrated into an end-to-end analysis of the single-tape algorithm, including preprocessing, all auxiliary primes, interpolation, lifting, lattice/Gaussian evaluation, windows, verification, and fallbacks, yielding explicitly $`T\le D_*(Y^{10}+Y^6 n^{d/4})`$ with leading constant $`\sqrt{6}`$. Until this is done, the bound in this note is a conditional candidate.
-
-Step 2 (the isogeny transfer in Section 7) is a standard duality reduction conditional on the proposed Step-1 construction; it inherits these same open proof obligations from the source curve.
+Step 2 inherits this dependence and requires the separate isogeny hypotheses in Section 7.
 
 ---
 
 ## 6. Verification and reproducibility
 
-The repository contains four standard-library Python scripts:
+The repository contains five standard-library Python scripts:
+
+* `verify_rank4_reduction.py` compares the parity recurrence to direct determinants and checks shifted-column identities at zeros and nonzeros.
 
 * `verify_cm_matrix_gate.py` - corrected cost arithmetic and small-curve rank-2/rank-4 CM gate checks, including orientation $`A+B\beta\equiv0\pmod p`$, the scalar search index, a $`C_5`$ regression test for the corrected division polynomials, and a mixed-sign regression for eq. (3.8) ($`F_{229}`$, $`j=1728`$, $`Y=5`$, $`v=e_1`$: `0` with the explicit sign versus `186` without it).
 * `audit_independent.py` - independent adversarial audit of the finite-field statements: CM algebra, differential orientation, rank/annihilation checks, exhaustive covariance/support checks on small $`j=0`$ and $`j=1728`$ curves, cost inequalities, and checks of the corrected verify script. It reports `55,302` assertions passed, `0` failed, including corrected division-polynomial regressions on $`F_{229}`$ ($`C_5=2`$, $`C_{13}=0`$, $`C_{15}=202`$) after switching to $`F=4N`$ and the full degree-6 $`P_4`$.
@@ -452,7 +448,7 @@ Consequently, given an instance $`(P',Q')`$ on $`E'`$ of prime order $`r`$ with 
 
 ### 7.2 Conditional corollary
 
-Suppose the proposed Step-1 construction applies to $`E`$ (ordinary prime-field curve with $`j=0`$ or $`j=1728`$, odd-block and admissibility conditions, conditional on Zhang's framework and on discharging the open rank-4 proof obligations in Section 5.1). Suppose $`E'/\mathbb F_p`$ is equipped with an explicit $`\mathbb F_p`$-rational isogeny $`f:E\to E'`$ of degree $`\ell=\operatorname{poly}(\log p)`$ with $`\gcd(\ell,r)=1`$, or with a charged explicit chain of such isogenies whose composite degree is coprime to $`r`$. Then the conditional candidate bound
+Suppose the proposed Step-1 construction applies to $`E`$ (ordinary prime-field curve with $`j=0`$ or $`j=1728`$, odd-block and admissibility conditions, conditional on Zhang's framework and the proposed rank-four reduction in Section 5.1). Suppose $`E'/\mathbb F_p`$ is equipped with an explicit $`\mathbb F_p`$-rational isogeny $`f:E\to E'`$ of degree $`\ell=\operatorname{poly}(\log p)`$ with $`\gcd(\ell,r)=1`$, or with a charged explicit chain of such isogenies whose composite degree is coprime to $`r`$. Then the conditional candidate bound
 
 ```math
 T\le D_*\left(Y^{10}+Y^6 n^{d/4}\right)
@@ -496,7 +492,7 @@ Controls check wrong quadratic twists (no rational order-13 subgroup/isogeny), s
 
 ### 7.5 Audit and scope
 
-The independent audit `ISOGENY_TRANSFER_AUDIT.md` reports $`3{,}593/0`$ assertions on rerun and $`294/294`$ fresh checks covering both examples, duals, nets, twists, shared-degree collisions, and Vélu formulas for $`\ell=2,3,5,7`$. The transfer remains conditional on Zhang's framework and the proposed Step-1 construction (including the open Section 5.1 obligations), and gives no practical-attack or generic-curve claim.
+The independent audit `ISOGENY_TRANSFER_AUDIT.md` reports $`3{,}593/0`$ assertions on rerun and $`294/294`$ fresh checks covering both examples, duals, nets, twists, shared-degree collisions, and Vélu formulas for $`\ell=2,3,5,7`$. The transfer remains conditional on Zhang's framework and the proposed Step-1 construction (including the Section 5.1 reduction), and gives no practical-attack or generic-curve claim.
 
 ---
 
@@ -506,6 +502,6 @@ An external review of the earlier repository version identified two confirmed te
 
 1. **Division-polynomial normalization in `audit_independent.py` (confirmed and fixed).** The independent audit script still used the earlier normalization $`F=N`$ instead of $`F=Z^2=4N`$ and half-sized lower coefficients in $`P_4`$, while `verify_cm_matrix_gate.py` and `redteam.py` already used the corrected conventions. On the $`F_{229}`$ fixture the old audit values were $`C_5=13`$, $`C_{13}=214`$, $`C_{15}=108`$; the corrected values are $`C_5=2`$, $`C_{13}=0`$, $`C_{15}=202`$. `audit_independent.py` now uses $`F=4N`$ and the full degree-6 $`P_4`$ and includes explicit regression assertions for those three values. Its rerun reports `55,302` assertions passed and `0` failed.
 2. **Missing explicit sign in eq. (3.8) (confirmed and fixed).** Equations (3.4), (3.5), and (3.8) now include the factor $`\operatorname{sgn}(d_h)`$ for every step, with $`\operatorname{sgn}(d_h)=+1`$ for $`d_h>0`$ and $`-1`$ for $`d_h<0`$. The verification code already included this sign; a mixed-sign regression has been added to `verify_cm_matrix_gate.py`. On $`E/\mathbb F_{229}:y^2=x^3+7x`$, columns $`(P,\phi(P),Q,\phi(Q))`$, $`T=(-3,15)`$, $`Y=5`$, steps $`-3I`$ then $`+15J`$, and $`v=e_1`$, the normalized right side of (3.8) is zero and the gate is `0` with the explicit sign versus `186` without it.
-3. **Open rank-4 proof obligations (not resolved; claims downgraded).** Zhang's precomputation and analytic pipeline are formulated for elliptic nets of rank at most two, whereas the proposed construction uses rank four. A complete proof must establish polynomial-time fixed-index rank-4 net evaluation, admissible rank-4 column transformations and regularization, explicit index-height and normal-form bounds, frequency/memory/node bounds, and the full end-to-end computational cost model. These obligations are listed in Section 5.1 and are not discharged by the finite-field checks, small-instance audits, or independent scripts. Accordingly, the title, abstract, scope, and README now present Step 1 as a preliminary proposed candidate rather than a verified theorem, and Step 2 is explicitly conditional on the proposed Step 1 and inherits the same obligations.
+3. **Rank-four reduction proposed for review.** The original fixed-index precomputation argument explicitly covered rank at most two. The [new argument](RANK4_REDUCTION.md) supplies a bounded parity choice and traces the remaining hypotheses through the cost model. Independent mathematical review remains pending.
 
 Earlier draft corrections remain in force: the rank-2 $`p=7`$ Frobenius orientation is selected by $`A+B\beta\equiv0\pmod p`$ (giving $`\pi=-3-2\phi`$), and the toy division polynomials use $`F=4N`$ with the full $`P_4`$ and explicit $`C_5`$ regression checks.

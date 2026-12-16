@@ -2,7 +2,7 @@
 
 This is the independent audit report. The corrections it identifies (r|ell wording and kernel-finding qualification) have been incorporated into README.md and NOTE.md.
 
-**Status update after external review (16 December 2026):** Step 1 is now presented as a preliminary proposal with open rank-4 proof obligations in `NOTE.md` Section 5.1. This audit's Step-2 transfer verdict remains conditional on the proposed Step-1 source statement once those obligations are discharged; the audit does not establish the Step-1 asymptotic theorem.
+**Scope.** This audit covers the transfer conditional on Step 1. It does not evaluate the [subsequent rank-four argument](RANK4_REDUCTION.md) or establish the source bound.
 
 # C12-09 Independent Audit - Rational-isogeny transfer of the CM sqrt(6) gate
 
