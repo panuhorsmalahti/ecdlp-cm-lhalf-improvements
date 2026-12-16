@@ -5,6 +5,12 @@ This repository contains a preliminary research proposal and deterministic verif
 **Zhang's repository:** [github.com/kzoacn/math](https://github.com/kzoacn/math)  
 **Preprint:** [Elliptic Curve Discrete Logarithms in L[1/2] Time](https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026)
 
+## Relevance to secp256k1
+
+The curve secp256k1, defined by $`y^2=x^3+7`$, belongs to the ordinary $`j=0`$ family studied here. If the proposed reduction holds, it would lower the leading constant in the asymptotic ECDLP time bound for this family from $`\sqrt{12}`$ to $`\sqrt{6}`$.
+
+**This does not establish a practical attack on secp256k1.** The asymptotic bound alone cannot tell us how much work it would take to recover a 256-bit private key.
+
 ## What the proposed improvement would mean compared with Pollard rho at 2^128
 
 For a 256-bit elliptic-curve group, Pollard's rho method takes about $`\sqrt r \approx 2^{128}`$ group operations and very little memory. It remains the practical baseline.
