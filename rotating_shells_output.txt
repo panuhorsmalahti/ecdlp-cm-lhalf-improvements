@@ -1,0 +1,32 @@
+B k h root rows minimum_H nonzero_weights denominator_bits
+17 4 2 2 6 5 4 4
+Two levels: 83521 targets, cleared total per target: 144
+Weights at H=5: [4, -7, 0, -3, 0, -1] / -12
+17 2 2 4 15 10 5 1
+17 4 3 2 10 9 10 16
+41 2 2 9 66 42 22 3
+41 4 2 3 21 20 21 37
+41 4 3 3 56 55 56 251
+73 2 2 27 190 128 55 41
+73 4 2 10 55 54 55 168
+73 4 3 10 220 219 220 1503
+89 2 2 34 276 196 99 84
+89 4 2 12 78 77 78 278
+17 8 2 3 3 2 3 1
+97 8 2 8 28 27 28 148
+193 8 2 3 91 90 91 713
+241 8 2 44 136 135 136 1245
+257 8 2 2 153 152 153 1192
+17 2 3 4 35 31 31 11
+17 2 4 4 70 47 48 22
+17 4 4 2 15 14 15 39
+17 4 8 2 45 44 45 388
+17 8 3 3 4 3 4 1
+17 8 4 3 5 4 5 1
+17 8 8 3 9 8 9 1
+17 8 16 3 17 16 17 1
+17 4 16 2 153 146 147 3167
+Transitive shell: B, k, h, H, maximum weight bits: 17 8 12 12 45
+Transitive shell: B, k, h, H, maximum weight bits: 41 20 12 12 60
+Transitive shell: B, k, h, H, maximum weight bits: 97 48 12 12 74
+Transitive shell: B, k, h, H, maximum weight bits: 257 128 12 12 90
