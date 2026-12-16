@@ -1,0 +1,5 @@
+Split digit prefix comparisons: 160
+j0 sphere points, nodes, primes per node, split-power mismatches: 12 265 16 264
+coefficients: 1032 932 549 125 612 311 104
+j1728 sphere points, nodes, primes per node, split-power mismatches: 12 265 16 265
+coefficients: 1032 252 621 777 551 203 467
