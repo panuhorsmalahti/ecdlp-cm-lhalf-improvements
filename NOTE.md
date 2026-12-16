@@ -232,15 +232,15 @@ Multiplying by the remaining $`p_j`$ and summing over $`h`$ telescopes:
 For a scalar step $`\Delta_h=d_hI`$,
 
 ```math
-W_{\Delta_hv}=W_{d_hv}=\operatorname{sgn}(d_h)\,W_v\,C_{|d_h|,v}
+W_{\Delta_hv}=W_{d_hv}=\mathrm{sgn}(d_h)\,W_v\,C_{|d_h|,v}
 \tag{3.4}
 ```
 
-where $`\operatorname{sgn}(d_h)=+1`$ for $`d_h>0`$ and $`-1`$ for $`d_h<0`$. The explicit sign is required for negative increments; equation (3.8) includes it, and `verify_cm_matrix_gate.py` checks a mixed-sign chain both with and without the sign. For a $`J`$-step,
+where sgn(<em>d</em><sub><em>h</em></sub>) = +1 for $`d_h>0`$ and $`-1`$ for $`d_h<0`$. The explicit sign is required for negative increments; equation (3.8) includes it, and `verify_cm_matrix_gate.py` checks a mixed-sign chain both with and without the sign. For a $`J`$-step,
 
 ```math
 W_{d_hJv}=M_J(d_hv)\,W_{d_hv}
-       =\operatorname{sgn}(d_h)\,M_J(d_hv)\,W_v\,C_{|d_h|,v},
+       =\mathrm{sgn}(d_h)\,M_J(d_hv)\,W_v\,C_{|d_h|,v},
 \tag{3.5}
 ```
 
@@ -267,7 +267,7 @@ Dividing (3.3) by $`W_v`$ in the function field of the paired locus for nonzero 
 
 ```math
 \Omega_{\rm CM}(v)
- =\sum_{h=0}^{t-1}\operatorname{sgn}(d_h)\Gamma_h(v)\,
+ =\sum_{h=0}^{t-1}\mathrm{sgn}(d_h)\Gamma_h(v)\,
   C_{|d_h|,v}\,
   W_{(T_{h+1}+T_h)v+2e}
   \prod_{\substack{0\le j\le t\\ j\ne h,h+1}}p_j
@@ -275,7 +275,7 @@ Dividing (3.3) by $`W_v`$ in the function field of the paired locus for nonzero 
 \tag{3.8}
 ```
 
-where $`\Gamma_h(v)=1`$ for scalar steps and $`M_J(d_hv)`$ for $`J`$-steps. The factor $`\operatorname{sgn}(d_h)`$ is required for negative increments. Every term on the left has the normal form required by Zhang (4.6): ordinary net factors, scalar quotients $`C_{b,w}`$ with $`b\le Y`$, and external fixed-base quadratic monomials.
+where $`\Gamma_h(v)=1`$ for scalar steps and $`M_J(d_hv)`$ for $`J`$-steps. The factor sgn(<em>d</em><sub><em>h</em></sub>) is required for negative increments. Every term on the left has the normal form required by Zhang (4.6): ordinary net factors, scalar quotients $`C_{b,w}`$ with $`b\le Y`$, and external fixed-base quadratic monomials.
 
 ### 3.2 Support and admissibility
 
@@ -501,7 +501,7 @@ The independent audit `ISOGENY_TRANSFER_AUDIT.md` reports $`3{,}593/0`$ assertio
 An external review of the earlier repository version identified two confirmed technical/presentation errors and one major proof obligation. The review characterized the work as legitimate research but premature to present as a verified breakthrough, and recommended fixing the two confirmed errors and publishing it as a research proposal. That framing is adopted here.
 
 1. **Division-polynomial normalization in `audit_independent.py` (confirmed and fixed).** The independent audit script still used the earlier normalization $`F=N`$ instead of $`F=Z^2=4N`$ and half-sized lower coefficients in $`P_4`$, while `verify_cm_matrix_gate.py` and `redteam.py` already used the corrected conventions. On the $`F_{229}`$ fixture the old audit values were $`C_5=13`$, $`C_{13}=214`$, $`C_{15}=108`$; the corrected values are $`C_5=2`$, $`C_{13}=0`$, $`C_{15}=202`$. `audit_independent.py` now uses $`F=4N`$ and the full degree-6 $`P_4`$ and includes explicit regression assertions for those three values. Its rerun reports `55,302` assertions passed and `0` failed.
-2. **Missing explicit sign in eq. (3.8) (confirmed and fixed).** Equations (3.4), (3.5), and (3.8) now include the factor $`\operatorname{sgn}(d_h)`$ for every step, with $`\operatorname{sgn}(d_h)=+1`$ for $`d_h>0`$ and $`-1`$ for $`d_h<0`$. The verification code already included this sign; a mixed-sign regression has been added to `verify_cm_matrix_gate.py`. On $`E/\mathbb F_{229}:y^2=x^3+7x`$, columns $`(P,\phi(P),Q,\phi(Q))`$, $`T=(-3,15)`$, $`Y=5`$, steps $`-3I`$ then $`+15J`$, and $`v=e_1`$, the normalized right side of (3.8) is zero and the gate is `0` with the explicit sign versus `186` without it.
+2. **Missing explicit sign in eq. (3.8) (confirmed and fixed).** Equations (3.4), (3.5), and (3.8) now include the factor sgn(<em>d</em><sub><em>h</em></sub>) for every step, with sgn(<em>d</em><sub><em>h</em></sub>) = +1 for $`d_h>0`$ and $`-1`$ for $`d_h<0`$. The verification code already included this sign; a mixed-sign regression has been added to `verify_cm_matrix_gate.py`. On $`E/\mathbb F_{229}:y^2=x^3+7x`$, columns $`(P,\phi(P),Q,\phi(Q))`$, $`T=(-3,15)`$, $`Y=5`$, steps $`-3I`$ then $`+15J`$, and $`v=e_1`$, the normalized right side of (3.8) is zero and the gate is `0` with the explicit sign versus `186` without it.
 3. **Rank-four reduction proposed for review.** The original fixed-index precomputation argument explicitly covered rank at most two. The [new argument](RANK4_REDUCTION.md) supplies a bounded parity choice and traces the remaining hypotheses through the cost model. Independent mathematical review remains pending.
 
 Earlier draft corrections remain in force: the rank-2 $`p=7`$ Frobenius orientation is selected by $`A+B\beta\equiv0\pmod p`$ (giving $`\pi=-3-2\phi`$), and the toy division polynomials use $`F=4N`$ with the full $`P_4`$ and explicit $`C_5`$ regression checks.
