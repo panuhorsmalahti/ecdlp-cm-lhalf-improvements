@@ -1,0 +1,6 @@
+Fixed-angle comparisons: 840
+Mixed sphere comparisons: 30
+j0 points, joint value, state counts: 104 708 [7, 29, 123, 1]
+j1728 points, joint value, state counts: 104 1020 [7, 29, 123, 1]
+10^60 reciprocal check, angles, checksum: 100 6400
+Path fixture: points, peak states, sum: 24147448985920 63 99
