@@ -1,0 +1,11 @@
+B, h, exact lifted coefficients: 5 8 24
+B, h, exact lifted coefficients: 17 12 777
+B, h, exact lifted coefficients: 41 8 1279
+B, h, exact lifted coefficients: 257 6 5311
+Two levels, B = 5 target pairs checked: 625
+Two levels, B = 17 target pairs checked: 83521
+Coupled phase B, h, template products, integer sum: 17 3 108 269813
+Coupled phase B, h, template products, integer sum: 5 4 669 34401
+Coupled versus incorrectly factorized mod 101: 4 56
+Large radix: 19 residue classes by nonzero count, max weight bits: 1039
+B, h, original dimension, maximum box dimension, one-block terms: 2305843009213693951 18 20752587082923245550 18 6179
