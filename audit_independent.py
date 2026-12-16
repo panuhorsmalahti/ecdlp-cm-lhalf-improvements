@@ -258,10 +258,12 @@ def point_order(P, p, A):
 # ---------------------------------------------------------------------------
 
 def psi_odd_poly(b, p, A, B):
-    F = [B % p, A % p, 0, 1]
+    # Correct short-Weierstrass conventions: F = Z^2 = 4(x^3 + A*x + B),
+    # and the full degree-6 P4 from Zhang nets.tex (not half-sized).
+    F = [(4 * B) % p, (4 * A) % p, 0, 4]
     P3 = [(-A * A) % p, (12 * B) % p, (6 * A) % p, 0, 3]
-    P4 = [(-8 * B * B - A ** 3) % p, (-4 * A * B) % p, (-5 * A * A) % p,
-          (20 * B) % p, (5 * A) % p, 0, 2]
+    P4 = [(-2 * A ** 3 - 16 * B * B) % p, (-8 * A * B) % p, (-10 * A * A) % p,
+          (40 * B) % p, (10 * A) % p, 0, 2]
     P = {1: [1], 2: [1], 3: P3, 4: P4}
 
     def get(n):
@@ -960,17 +962,28 @@ def main():
     part1_cm()
     part2_nets()
     part3_cost_and_toy()
+    # Regression for the corrected F=4N/full P4 conventions on the F_229 fixture.
+    Creg = Curve(229, 7, 0, 'j1728')
+    Preg = (3, 55)
+    Qreg = (167, 90)
+    Creg.pts = [Preg, Creg.phi(Preg), Qreg, Creg.phi(Qreg)]
+    check(C_regular(5, (1, 0, 0, 0), Creg) == 2, "p229 C5 regression")
+    check(C_regular(13, (1, 0, 0, 0), Creg) == 0, "p229 C13 regression")
+    check(C_regular(15, (1, 0, 0, 0), Creg) == 202, "p229 C15 regression")
     section("FINAL AUDIT CHECK SUMMARY")
     print(f"Assertions passed: {PASS}; failed: {FAIL}; elapsed {time.time()-T0:.2f}s")
-    print("Core j=0 / j=1728 CM matrix-gate support and Ward chain: VERIFIED.")
+    print("Finite-field algebra checks for j=0 / j=1728 CM matrix-gate support and Ward chain: PASS.")
+    print("These finite checks do not replace the full rank-4 asymptotic proof obligations in NOTE.md Section 5.1.")
     print("Corrections incorporated in NOTE.md / verify_cm_matrix_gate.py:")
     print("(i) orient by differential A+B*beta=0 mod p, not a single point test;")
     print("(ii) rank-2 Frobenius label corrected to (-3,-2); (iii) scalar Zhang index "
           "(x,0,-1,0) used on rank-4 paired columns and checked by the verify script;")
     print("(iv) admissibility/fixed-base hypotheses and p does not divide Y assumption stated; general "
           "fixed-CM D0>1 extension left conditional;")
-    print("final asymptotic bound sqrt(6) follows through intervals <=ceil(d/2), "
-          "with all h0=O(d), Y-powers, K,N, Y^4 frequencies and D* factors unchanged.")
+    print("(v) independent-audit division-polynomial conventions corrected to F=4N and full P4, "
+          "with F_229 regressions C5=2, C13=0, C15=202.")
+    print("The sqrt(6) clock is a conditional candidate; the rank-4 polynomial-time precomputation "
+          "and full cost proof obligations remain open (Section 5.1).")
     if FAIL:
         raise SystemExit(1)
 

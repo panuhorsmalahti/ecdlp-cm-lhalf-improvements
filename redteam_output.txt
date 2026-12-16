@@ -454,4 +454,4 @@ Gate support vectors=12569, failures=0
 Raw p-primary/extra probe contexts=4, solutions=42, support failures=0
 Dual-number limit checks=49/49, mismatches=0
 Factor identity checks=8587, failures=0
-Runtime: 10.60 s
+Runtime: 9.47 s

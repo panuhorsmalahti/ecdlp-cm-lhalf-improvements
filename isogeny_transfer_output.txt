@@ -246,5 +246,5 @@ speedup of ECDLP, NOT O(n^(1/3)) or practical cryptanalysis.
 SECTION 6: ASSERTION AND RUNTIME SUMMARY
 ==============================================================================
 Assertions passed: 3593; failed: 0
-Deterministic Python stdlib toy runtime: 0.661 s
+Deterministic Python stdlib toy runtime: 0.118 s
 ALL C12-09 TOY ASSERTIONS PASSED

@@ -697,8 +697,137 @@ def toy_rank4():
     print("so regular scalar quotients C_3 (degree 4) are exercised.")
     print()
 
+# ---------------- mixed-sign regression for eq. (3.8) -------------------
+def mixed_sign_regression():
+    """Regression for the explicit sign sgn(d_h) in NOTE.md eq. (3.8).
+
+    Fixture: ordinary j=1728 curve E/F_229: y^2=x^3+7x, Frobenius
+    pi=-2+15*phi, endpoint T=pi-1=(-3,15), base Y=5 and v=e1.
+    The two-step chain is (-3)*I followed by (+15)*J, so the increments
+    have opposite signs. At v=e1 (R_v=P != O), eq. (3.8) gives
+    Omega=0 with the sign and 186 without it (field element mod 229).
+    """
+    print("=" * 70)
+    print("MIXED-SIGN REGRESSION FOR NOTE EQ. (3.8): F_229, j=1728, Y=5")
+    print("=" * 70)
+    p, A, B, beta = 229, 7, 0, 107
+    P = (3, 55)
+    Q = (167, 90)
+
+    def phi(R):
+        return ((-R[0]) % p, (beta * R[1]) % p) if R else None
+
+    pts = [P, phi(P), Q, phi(Q)]
+    print("columns (P, phi(P), Q, phi(Q)) =", pts)
+    assert phi(P) == (226, 160) and phi(Q) == (62, 12)
+
+    def Jpair(x):
+        return (-x[1], x[0])  # j=1728: phi acts by I with I^2=-1
+
+    def J4(w):
+        aa = Jpair(w[:2])
+        bb = Jpair(w[2:])
+        return (aa[0], aa[1], bb[0], bb[1])
+
+    def addv(u, w):
+        return tuple(u[i] + w[i] for i in range(4))
+
+    def Tvec(ab, w):
+        aa, bb = ab
+        Jw = J4(w)
+        return tuple(aa * w[i] + bb * Jw[i] for i in range(4))
+
+    # pi = -2 + 15*phi: norm 229 and orientation A+B*beta = 0 mod 229.
+    assert ((-2) ** 2 + 15 ** 2) == p
+    assert (-2 + 15 * beta) % p == 0
+    kills = []
+    for R in pts:
+        kills.append(add(mul(-3, R, p, A), mul(15, phi(R), p, A), p, A) is None)
+    assert all(kills)
+    print("Frobenius pi=-2+15*phi; endpoint T=(-3,15) kills all columns:", all(kills))
+
+    # Fixed rank-4 J change-of-variable bases at the small indices.
+    tcols = [(0, 1, 0, 0), (-1, 0, 0, 0), (0, 0, 0, 1), (0, 0, -1, 0)]
+    Wt = [W(tcols[i], pts, p, A, B) for i in range(4)]
+    Wpair = {}
+    for i in range(4):
+        for j in range(i + 1, 4):
+            s = tuple(tcols[i][k] + tcols[j][k] for k in range(4))
+            Wpair[(i, j)] = W(s, pts, p, A, B)
+
+    def D4(w):
+        S = sum(w)
+        return (3 * sum(x * x for x in w) - S * S) // 2
+
+    def MJ4(w):
+        Jc = 1
+        S = sum(w)
+        for i in range(4):
+            Ai = 2 * w[i] * w[i] - w[i] * S
+            Jc = Jc * pow(Wt[i], Ai, p) % p
+        for i in range(4):
+            for j in range(i + 1, 4):
+                Jc = Jc * pow(Wpair[(i, j)], w[i] * w[j], p) % p
+        return Jc * pow(beta, (1 - D4(w)) % (p - 1), p) % p
+
+    for w in [(1, 0, 0, 0), (0, 1, 0, 0), (1, 0, 0, 1), (1, 1, 0, 0)]:
+        assert W(J4(w), pts, p, A, B) == MJ4(w) * W(w, pts, p, A, B) % p
+    print("rank-4 j=1728 J-covariance sample checks passed")
+
+    Y = 5
+    steps, prefs = build_steps(-3, 15, Y)
+    assert steps == [('I', -3, 0), ('J', 3, 1)]
+    assert prefs == [(0, 0), (-3, 0), (-3, 15)]
+    print("base-5 chain steps:", steps, "; prefixes:", prefs)
+
+    def gate(v, include_sign):
+        t = len(steps)
+        e1 = (1, 0, 0, 0)
+        pvals = []
+        for ab in prefs:
+            pvals.append(W(addv(Tvec(ab, v), e1), pts, p, A, B) ** 2 % p)
+        omega = 0
+        for j, (typ, d, place) in enumerate(steps):
+            sgn = (1 if d > 0 else -1) if include_sign else 1
+            actual = abs(d) * (Y ** place)
+            Qv = sgn * C_regular(actual, v, pts, p, A, B) % p
+            if typ == 'J':
+                dj = d * (Y ** place)
+                w = tuple(dj * x for x in v)
+                Qv = Qv * MJ4(w) % p
+            Tj, Tj1 = prefs[j], prefs[j + 1]
+            sumab = (Tj[0] + Tj1[0], Tj[1] + Tj1[1])
+            wsum = W(addv(Tvec(sumab, v), (2, 0, 0, 0)), pts, p, A, B)
+            prod = 1
+            for h in range(t + 1):
+                if h == j or h == j + 1:
+                    continue
+                prod = prod * pvals[h] % p
+            omega = (omega + Qv * wsum % p * prod) % p
+        return omega, W(v, pts, p, A, B), pvals
+
+    v = (1, 0, 0, 0)
+    omega_signed, wv, pvals = gate(v, True)
+    omega_unsigned, _, _ = gate(v, False)
+    t = len(steps)
+    pprod = 1
+    for h in range(1, t):
+        pprod = pprod * pvals[h] % p
+    wT = Tvec((-3, 15), v)
+    rhs = (W(wT, pts, p, A, B) * W(addv(wT, (2, 0, 0, 0)), pts, p, A, B)
+           * pprod % p * pow(wv, p - 2, p)) % p
+    assert wv == 1 and rhs == 0
+    assert omega_signed == 0
+    assert omega_unsigned == 186
+    print("v=e1, R_v=P != O: W_v =", wv, "; normalized RHS of (3.8) =", rhs)
+    print("  Omega with explicit sgn(d_h):", omega_signed,
+          "; without sign (control):", omega_unsigned)
+    print("  mixed-sign regression passed (0 with sign vs 186 without sign)")
+    print()
+
 if __name__ == "__main__":
     show_cost_tables()
     toy_rank2()
     toy_rank4()
+    mixed_sign_regression()
     print("ALL TOY ASSERTIONS PASSED")

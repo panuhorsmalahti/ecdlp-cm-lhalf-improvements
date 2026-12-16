@@ -83,4 +83,15 @@ Note: in the p=13 rank-4 toy the endpoint pi-1=(-5,-3) has
 base-3 digits -5=1*3-... (split) and -3=-1*3^1; place 1 occurs,
 so regular scalar quotients C_3 (degree 4) are exercised.
 
+======================================================================
+MIXED-SIGN REGRESSION FOR NOTE EQ. (3.8): F_229, j=1728, Y=5
+======================================================================
+columns (P, phi(P), Q, phi(Q)) = [(3, 55), (226, 160), (167, 90), (62, 12)]
+Frobenius pi=-2+15*phi; endpoint T=(-3,15) kills all columns: True
+rank-4 j=1728 J-covariance sample checks passed
+base-5 chain steps: [('I', -3, 0), ('J', 3, 1)] ; prefixes: [(0, 0), (-3, 0), (-3, 15)]
+v=e1, R_v=P != O: W_v = 1 ; normalized RHS of (3.8) = 0
+  Omega with explicit sgn(d_h): 0 ; without sign (control): 186
+  mixed-sign regression passed (0 with sign vs 186 without sign)
+
 ALL TOY ASSERTIONS PASSED

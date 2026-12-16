@@ -28,14 +28,14 @@ j0 p13 reversed-chain: cov 81/81, zero-eq 48 vecs/2 sols, gate 49 vecs/3 sols, s
 Rank-2 totals: covariance 567, zero-eq grids checked, gate solutions 69 all supported.
 
 Rank-4 paired columns (P,phi(P),Q,phi(Q)), Q=2P in all cases:
-j0 p7 ord13: cov 625/625, zero-eq 2400 vecs/184 sols, gate 625 vecs/47 sols, steps=[('I', -1, 1), ('J', 1, 0)], Omega(0)=3=-Z1, scalar(2,0,-1,0)=(3,W=0), Wcache=4874, 1.07s
-j0 p13 ord19: cov 625/625, zero-eq 2400 vecs/124 sols, gate 625 vecs/35 sols, steps=[('I', -1, 0), ('I', -1, 0), ('I', -1, 1), ('J', -1, 1)], Omega(0)=5=-Z1, scalar(2,0,-1,0)=(12,W=0), Wcache=6188, 3.34s
-j0 p19 ord13: cov 625/625, zero-eq 2400 vecs/184 sols, gate 625 vecs/47 sols, steps=[('I', 1, 0), ('J', -1, 1)], Omega(0)=13=-Z1, scalar(2,0,-1,0)=(15,W=0), Wcache=3850, 0.75s
-j0 p31 ord43: cov 625/625, zero-eq 624 vecs/12 sols, gate 625 vecs/13 sols, steps=[('I', -1, 1), ('I', -1, 1), ('J', 1, 0)], Omega(0)=27=-Z1, scalar(2,0,-1,0)=(23,W=0), Wcache=4794, 7.89s
-j1728 p5 order10: cov 625/625, zero-eq 2400 vecs/244 sols, gate 625 vecs/65 sols, steps=[('I', -1, 1), ('J', 1, 0)], Omega(0)=1=-Z1, scalar(2,0,-1,0)=(4,W=0), Wcache=4764, 0.89s
-j1728 p13 order10: cov 625/625, zero-eq 2400 vecs/88 sols, gate 625 vecs/45 sols, steps=[('I', -1, 0), ('I', -1, 1), ('J', -1, 0), ('J', -1, 0)], Omega(0)=1=-Z1, scalar(2,0,-1,0)=(10,W=0), Wcache=6237, 3.59s
-j1728 p17 order10: cov 625/625, zero-eq 2400 vecs/88 sols, gate 625 vecs/45 sols, steps=[('I', -1, 0), ('I', -1, 0), ('J', -1, 0), ('J', -1, 1)], Omega(0)=9=-Z1, scalar(2,0,-1,0)=(8,W=0), Wcache=5958, 1.30s
-j0 p13 reversed-chain: cov 625/625, zero-eq 624 vecs/34 sols, gate 81 vecs/3 sols, steps=[('J', -1, 1), ('I', -1, 1), ('I', -1, 0), ('I', -1, 0)], Omega(0)=5=-Z1, scalar(2,0,-1,0)=none (grid excludes x=2), Wcache=1462, 0.21s
+j0 p7 ord13: cov 625/625, zero-eq 2400 vecs/184 sols, gate 625 vecs/47 sols, steps=[('I', -1, 1), ('J', 1, 0)], Omega(0)=3=-Z1, scalar(2,0,-1,0)=(3,W=0), Wcache=4874, 1.03s
+j0 p13 ord19: cov 625/625, zero-eq 2400 vecs/124 sols, gate 625 vecs/35 sols, steps=[('I', -1, 0), ('I', -1, 0), ('I', -1, 1), ('J', -1, 1)], Omega(0)=5=-Z1, scalar(2,0,-1,0)=(12,W=0), Wcache=6188, 3.03s
+j0 p19 ord13: cov 625/625, zero-eq 2400 vecs/184 sols, gate 625 vecs/47 sols, steps=[('I', 1, 0), ('J', -1, 1)], Omega(0)=13=-Z1, scalar(2,0,-1,0)=(15,W=0), Wcache=3850, 0.54s
+j0 p31 ord43: cov 625/625, zero-eq 624 vecs/12 sols, gate 625 vecs/13 sols, steps=[('I', -1, 1), ('I', -1, 1), ('J', 1, 0)], Omega(0)=27=-Z1, scalar(2,0,-1,0)=(23,W=0), Wcache=4794, 7.12s
+j1728 p5 order10: cov 625/625, zero-eq 2400 vecs/244 sols, gate 625 vecs/65 sols, steps=[('I', -1, 1), ('J', 1, 0)], Omega(0)=1=-Z1, scalar(2,0,-1,0)=(4,W=0), Wcache=4764, 0.84s
+j1728 p13 order10: cov 625/625, zero-eq 2400 vecs/88 sols, gate 625 vecs/45 sols, steps=[('I', -1, 0), ('I', -1, 1), ('J', -1, 0), ('J', -1, 0)], Omega(0)=1=-Z1, scalar(2,0,-1,0)=(10,W=0), Wcache=6237, 3.14s
+j1728 p17 order10: cov 625/625, zero-eq 2400 vecs/88 sols, gate 625 vecs/45 sols, steps=[('I', -1, 0), ('I', -1, 0), ('J', -1, 0), ('J', -1, 1)], Omega(0)=9=-Z1, scalar(2,0,-1,0)=(8,W=0), Wcache=5958, 1.17s
+j0 p13 reversed-chain: cov 625/625, zero-eq 624 vecs/34 sols, gate 81 vecs/3 sols, steps=[('J', -1, 1), ('I', -1, 1), ('I', -1, 0), ('I', -1, 0)], Omega(0)=5=-Z1, scalar(2,0,-1,0)=none (grid excludes x=2), Wcache=1462, 0.15s
 Rank-4 totals over 7 cases: covariance 4375/4375, zero-eq vectors 15024 with 924 solutions, gate vectors 4375 with 297 solutions, all exact.
 No extra net zeros, no missing gate solutions, no rank-4 dependency failure found.
 
@@ -74,10 +74,12 @@ Toy rank-4 tested only 10 selected vectors; Part 2 exhaustively tests 625 vector
 ==============================================================================
 FINAL AUDIT CHECK SUMMARY
 ==============================================================================
-Assertions passed: 55292; failed: 0; elapsed 21.93s
-Core j=0 / j=1728 CM matrix-gate support and Ward chain: VERIFIED.
+Assertions passed: 55302; failed: 0; elapsed 19.42s
+Finite-field algebra checks for j=0 / j=1728 CM matrix-gate support and Ward chain: PASS.
+These finite checks do not replace the full rank-4 asymptotic proof obligations in NOTE.md Section 5.1.
 Corrections incorporated in NOTE.md / verify_cm_matrix_gate.py:
 (i) orient by differential A+B*beta=0 mod p, not a single point test;
 (ii) rank-2 Frobenius label corrected to (-3,-2); (iii) scalar Zhang index (x,0,-1,0) used on rank-4 paired columns and checked by the verify script;
 (iv) admissibility/fixed-base hypotheses and p does not divide Y assumption stated; general fixed-CM D0>1 extension left conditional;
-final asymptotic bound sqrt(6) follows through intervals <=ceil(d/2), with all h0=O(d), Y-powers, K,N, Y^4 frequencies and D* factors unchanged.
+(v) independent-audit division-polynomial conventions corrected to F=4N and full P4, with F_229 regressions C5=2, C13=0, C15=202.
+The sqrt(6) clock is a conditional candidate; the rank-4 polynomial-time precomputation and full cost proof obligations remain open (Section 5.1).
