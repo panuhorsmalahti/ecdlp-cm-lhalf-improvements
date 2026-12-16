@@ -1,0 +1,8 @@
+Block comparisons: 216
+Literal comparisons with formal checks: 192
+K, value checked by direct geometric sums: 10000 566
+K, value checked by direct geometric sums: 1000000 361
+K, value checked by direct geometric sums: 100000000 543
+K, Z, reciprocal check value: 1000000000000 1 845943
+K, Z, reciprocal check value: 1000000000000 102 999362
+K, Z, reciprocal check value: 1000000000000 43 597235
