@@ -1,0 +1,6 @@
+j0 K, slots, sphere, raw tuples, moments, peak labels, value: 3 2 24 66 10 17 [161, 433, 210, 406]
+j0 K, slots, sphere, raw tuples, moments, peak labels, value: 2 3 12 729 10 10 [383, 168, 389]
+j0 K, slots, sphere, raw tuples, moments, peak labels, value: 2 6 29152 531441 28 514 [900, 771, 1061]
+j1728 K, slots, sphere, raw tuples, moments, peak labels, value: 3 2 24 66 10 17 [161, 673, 507, 763]
+j1728 K, slots, sphere, raw tuples, moments, peak labels, value: 2 3 12 729 10 10 [383, 845, 782]
+j1728 K, slots, sphere, raw tuples, moments, peak labels, value: 2 6 29152 531441 28 514 [900, 168, 648]

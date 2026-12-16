@@ -1,0 +1,8 @@
+j0 K b live raw result 1 2 12 16 [484, 164]
+j0 K b live raw result 4 5 401 529 [19, 724, 24, 106, 788]
+j0 K b live raw result 6 3 185 225 [1032, 932, 549, 125, 612, 311, 104]
+j0 dense 20-digit sphere: size, live, raw, result 1327461600 61 81 [92, 1026, 936]
+j1728 K b live raw result 1 2 12 16 [484, 643]
+j1728 K b live raw result 4 5 401 529 [19, 1033, 1017, 803, 26]
+j1728 K b live raw result 6 3 185 225 [1032, 252, 621, 777, 551, 203, 467]
+j1728 dense 20-digit sphere: size, live, raw, result 1327461600 61 81 [92, 91, 1062]

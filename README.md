@@ -167,6 +167,7 @@ These experiments explore possible improvements beyond the proposed bound. None 
 - [Modular Tate blocks](TATE_BLOCKS.md) evaluates a fixed quotient directly over prime powers, including singular geometric denominators.
 - [All cyclic Tate angles](TATE_ANGLES.md) computes a full table by convolution and combines several variable angles on a scalar sphere.
 - [Split Tate powers](SPLIT_TATE.md) reconstructs two variable-angle factors through separate power lifts, auxiliary primes and interpolation on small spheres.
+- [Scalar sphere batching](LAURENT_SPHERE.md) sums dense quotient products using Laurent coefficients or low-order moments of the angles.
 - [Joint quadratic sums](JOINT_QUADRATIC.md) and [aligned cone comparisons](ALIGNED_CONES.md) give exact local evaluators and identify their remaining costs.
 - [Shared scalar digits](SHARED_SCALAR.md), [Tate recurrences](TATE_RECURRENCE.md) and [changing the interpolation path](JET_PATH.md) examine when mixed terms can be compressed.
 
