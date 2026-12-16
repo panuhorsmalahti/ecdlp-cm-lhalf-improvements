@@ -5,6 +5,12 @@ This repository contains a preliminary research proposal and deterministic verif
 **Zhang's repository:** [github.com/kzoacn/math](https://github.com/kzoacn/math)  
 **Preprint:** [Elliptic Curve Discrete Logarithms in L[1/2] Time](https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026)
 
+## Related work and priority
+
+Raullen Chai and Xinxin Fan [describe the same core CM idea](https://github.com/raullenchai/open-research/blob/main/secp256k1-lhalf/paper/secp256k1_lhalf_short_note.pdf). The [earliest version I found](https://github.com/raullenchai/open-research/blob/48bc2113690b76d8c83e9da44a8091b5ab44fcdf/secp256k1-lhalf/paper/secp256k1_lhalf_short_note.pdf) has a [Git commit timestamp](https://github.com/raullenchai/open-research/commit/48bc2113690b76d8c83e9da44a8091b5ab44fcdf) of **16 December 2026, 04:58:22 UTC**, earlier than [my first repository commit](https://github.com/panuhorsmalahti/ecdlp-cm-lhalf-improvements/commit/d0ed40e) at **15:54:59 UTC** that day. These timestamps document the repository history, not private discovery dates.
+
+Both constructions express Frobenius minus identity using two CM coefficients of size O(√p), apply net covariance on the smooth curve and shorten the quotient chain to target the same √6 constant. **I make no priority claim for that improvement.** The contribution offered for review here is an explicit signed Ward telescope, a rank-four evaluation and regularization argument, and a detailed check of the downstream cost assumptions.
+
 ## Relevance to secp256k1
 
 The curve secp256k1, defined by $`y^2=x^3+7`$, belongs to the ordinary $`j=0`$ family studied here. If the proposed reduction holds, it would lower the leading constant in the asymptotic ECDLP time bound for this family from $`\sqrt{12}`$ to $`\sqrt{6}`$.
