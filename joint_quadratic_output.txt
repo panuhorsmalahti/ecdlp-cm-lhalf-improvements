@@ -1,0 +1,18 @@
+Exact lift vs joint phase histograms: 30
+Last-cone histogram B, M, nonzero bins: 5 12 51
+Last-cone histogram B, M, nonzero bins: 17 12 125
+Last-cone histogram B, M, nonzero bins: 41 12 140
+Full-rank balanced cuts checked: 70
+B h M pattern max_effects checksum
+17 8 4 interleaved 4 599
+17 8 4 split 256 599
+2305843009213693951 18 12 path 12 190
+2305843009213693951 18 12 dense 12 634
+B, cutoff, phase modulus, pair histograms: 5 4 2 15
+B, cutoff, phase modulus, pair histograms: 7 5 3 21
+B, cutoff, phase modulus, pair histograms: 17 3 12 10
+B, cutoff, phase modulus, pair histograms: 41 3 12 10
+Last-cone histogram B, M, nonzero bins: 5 12 51
+Last-cone histogram B, M, nonzero bins: 17 12 125
+Last-cone histogram B, M, nonzero bins: 41 12 140
+Large B, nonzero bins, checksum: 2305843009213693951 144 7
