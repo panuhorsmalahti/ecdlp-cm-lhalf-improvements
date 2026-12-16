@@ -1,0 +1,11 @@
+M, total kernel size, arrays: 4 160 64
+M, total kernel size, arrays: 6 714 216
+M, total kernel size, arrays: 9 2025 729
+M, total kernel size, arrays: 12 8160 1728
+m, cuts, largest minor kernel, minimum full image, ambient
+2 6 72 14112 1016064
+3 20 72 3048192 1024192512
+4 70 144 298722816 1032386052096
+5 252 504 1032386052096 1040645140512768
+6 924 1008 28455140560896 1048970301636870144
+Geometric control: 5 252 1032386052096 1008 1040645140512768
