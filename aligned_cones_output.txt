@@ -1,0 +1,10 @@
+Exact digit phase comparisons: 176
+Signed band comparisons: 9
+Support and telescoping points (including nu=0 samples): 2351
+Anti-diagonal digits, natural peak, reordered peak: 2 9 9
+Anti-diagonal digits, natural peak, reordered peak: 4 81 9
+Anti-diagonal digits, natural peak, reordered peak: 6 729 9
+Anti-diagonal digits, natural peak, reordered peak: 8 6561 9
+B, M, digits, shift, max effects, bins: 2305843009213693951 6 20 0 6 36
+B, M, digits, shift, max effects, bins: 2305843009213693951 6 20 2 6 36
+B, M, digits, shift, max effects, bins: 2305843009213693951 6 20 4 6 36
