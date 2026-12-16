@@ -1,0 +1,9 @@
+cutoff base residue bits (lower bound) coherent split
+36 36 19 1.00000164 5.19884411
+60 72 39 1.0 6.10161469
+90 144 80 1.0 6.32348657
+120 216 101 1.0 6.33291486
+limiting orbit: [1, 11, 7]
+two digits: residue bits, split value 166 6.3333333333
+coherent triples / all: 10 / 1000
+split bases, gcd of carry defects: [2, 15, 2, 15, 2] 17
