@@ -104,10 +104,11 @@ def coordinates(U,ordinate=False):
     return X,Y
 
 
-def lift(a,b,F,x,u):
+def lift(a,b,F,x,u,target=None):
     S,G,w,r,z,A4,A6 = F
     xi = u*pow(1-u,-2,P)%P
-    target = xi+(x-xi)*S
+    if target is None:
+        target = xi+(x-xi)*S
     U = Series(u)
     # Newton iteration on X, using U*dX/dU = 2Y+X.
     precision = 1

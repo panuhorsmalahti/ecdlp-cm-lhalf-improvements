@@ -156,6 +156,15 @@ Earlier draft corrections also remain recorded: the rank-2 $`p=7`$ example had u
 - `verify_output.txt`, `audit_output.txt`, `redteam_output.txt`, `isogeny_transfer_output.txt` - saved outputs.
 - `LICENSE` - MIT license.
 
+## Further research
+
+These experiments explore possible improvements beyond the proposed bound. None establishes a smaller leading constant.
+
+- [Subgroup-sensitive gates](SUBGROUP_CLOCK.md) examines a shorter annihilator and a two-level obstruction.
+- [Rotating shells](ROTATING_SHELLS.md) and [compressed shells](COMPRESSED_SHELLS.md) study the tradeoff between digit dimension and the number of weights.
+- [Joint quadratic sums](JOINT_QUADRATIC.md) and [aligned cone comparisons](ALIGNED_CONES.md) give exact local evaluators and identify their remaining costs.
+- [Shared scalar digits](SHARED_SCALAR.md), [Tate recurrences](TATE_RECURRENCE.md) and [changing the interpolation path](JET_PATH.md) examine when mixed terms can be compressed.
+
 ## Provenance and status
 
 This preliminary proposal and repository were prepared in an AI-assisted research workflow and include finite-field checks, deterministic scripts, and separate independent audits of the checked subclaims. They have not been peer-reviewed, the full rank-4 asymptotic theorem is not proved here, and nothing has been formally verified in Lean. Comments, corrections, and independent checks are welcome.
