@@ -659,6 +659,18 @@ def toy_rank4():
             omega = (omega + Qv * wsum % p * prod) % p
         return omega, wv
 
+    # Scalar Zhang search slice v=(x,0,-1,0) on the rank-4 paired columns.
+    # Here Q = 17*P, so x=17 is the solution and x=1 is not.
+    assert mul(17, P, p, A) == Q
+    slice_sol = (17, 0, -1, 0)
+    slice_non = (1, 0, -1, 0)
+    om_sol, w_sol = gate(slice_sol)
+    om_non, w_non = gate(slice_non)
+    assert pointR(slice_sol) is None and w_sol == 0 and om_sol != 0
+    assert pointR(slice_non) is not None and w_non != 0 and om_non == 0
+    print("scalar search slice v=(x,0,-1,0): x=17 solution Omega=", om_sol,
+          "; x=1 nonsolution Omega=", om_non)
+
     test_nonzero = [(1,0,0,0),(0,0,1,0),(1,0,0,1),(0,1,0,-1),
                     (-1,0,0,0),(1,1,1,1)]
     test_zero = [(0,0,0,0),(2,0,1,0),(-1,2,1,0),(1,2,2,0)]

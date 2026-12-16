@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent adversarial audit checks for GLV_SQRT6_RECHECK.md.
+Independent adversarial audit checks for NOTE.md.
 
 Standard library only.  Does not modify any existing file.
 Checks:
@@ -917,7 +917,7 @@ def part3_cost_and_toy():
         check("ALL TOY ASSERTIONS PASSED" in res.stdout, "verification assertion marker")
         print("\nVerification script rerun: exit 0, contains 'ALL TOY ASSERTIONS PASSED'.")
     else:
-        print("\nSubmitted toy not found; rerun skipped.")
+        print("\nverify_cm_matrix_gate.py not found; rerun skipped.")
 
     # Inspect the toy rank-2 orientation defect
     p7 = 7
@@ -955,7 +955,7 @@ def part3_cost_and_toy():
 # ---------------------------------------------------------------------------
 
 def main():
-    print("INDEPENDENT ADVERSARIAL AUDIT OF GLV_SQRT6_RECHECK.md")
+    print("INDEPENDENT ADVERSARIAL AUDIT OF NOTE.md / verify_cm_matrix_gate.py")
     print("Standard-library finite-field checks; no existing files modified.")
     part1_cm()
     part2_nets()
@@ -963,13 +963,13 @@ def main():
     section("FINAL AUDIT CHECK SUMMARY")
     print(f"Assertions passed: {PASS}; failed: {FAIL}; elapsed {time.time()-T0:.2f}s")
     print("Core j=0 / j=1728 CM matrix-gate support and Ward chain: VERIFIED.")
-    print("Corrections required in write-up: (i) orient by differential A+B*beta=0 mod p, "
-          "not a single point test in general;")
-    print("(ii) fix toy rank-2 Frobenius label; (iii) use scalar Zhang index (x,0,-1,0) "
-          "rather than unproved 2-coordinate isolation;")
-    print("(iv) state admissibility/nonzero fixed bases and restrict general fixed-CM "
-          "extension to conditional;")
-    print("final asymptotic bound sqrt(6) follows only through intervals <=d/2+O(1), "
+    print("Corrections incorporated in NOTE.md / verify_cm_matrix_gate.py:")
+    print("(i) orient by differential A+B*beta=0 mod p, not a single point test;")
+    print("(ii) rank-2 Frobenius label corrected to (-3,-2); (iii) scalar Zhang index "
+          "(x,0,-1,0) used on rank-4 paired columns and checked by the verify script;")
+    print("(iv) admissibility/fixed-base hypotheses and p does not divide Y assumption stated; general "
+          "fixed-CM D0>1 extension left conditional;")
+    print("final asymptotic bound sqrt(6) follows through intervals <=ceil(d/2), "
           "with all h0=O(d), Y-powers, K,N, Y^4 frequencies and D* factors unchanged.")
     if FAIL:
         raise SystemExit(1)

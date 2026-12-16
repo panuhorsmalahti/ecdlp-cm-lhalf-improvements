@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent RED TEAM for the CM/Frobenius matrix-gate route in
-GLV_SQRT6_RECHECK.md.
+Independent RED TEAM for the CM/Frobenius matrix-gate route in NOTE.md.
 
 Focus:
   1. Rank 1/2/4 elliptic nets over small ordinary j=0 and j=1728 curves,
@@ -397,7 +396,7 @@ def psi_odd_poly(b, p, A, B):
     if key in _PSI_CACHE:
         return _PSI_CACHE[key]
     F = [(4 * B) % p, (4 * A) % p, 0, 4]  # F = Z^2 = 4(x^3+Ax+B)
-    # Correct P_4 from Zhang nets.tex (NOT the halved version in recheck toy)
+    # Correct P_4 from Zhang nets.tex (NOT the earlier draft's halved version)
     P3 = [(-A * A) % p, (12 * B) % p, (6 * A) % p, 0, 3]
     P4 = [(-16 * B * B - 2 * A ** 3) % p, (-8 * A * B) % p,
           (-10 * A * A) % p, (40 * B) % p, (10 * A) % p, 0, 2]
@@ -1276,7 +1275,7 @@ def main():
         box = box_vectors(2, 4)
         zs, rel, extra, missed = sorted_zero_vectors(box, net, pts, p, Ac)
         chk, wf = net.check_ward_grid([v for v in box if max(abs(c) for c in v) <= 2])
-        # Include interior identity only: check all v with v±e in box
+        # Include interior identity only: check all v with v +/- e in box
         r2_related_tests += len(box)
         print(f"{C['label']:<16}{N:>4}{ordP:>5}{beta:>5} {str(C['pi']):>12} "
               f"{len(box):>5}{len(rel):>5}{len(zs):>5}{len(extra):>5}{len(missed):>5}"
