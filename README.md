@@ -163,6 +163,7 @@ These experiments explore possible improvements beyond the proposed bound. None 
 - [Subgroup-sensitive gates](SUBGROUP_CLOCK.md) examines a shorter annihilator and a two-level obstruction.
 - [Rotating shells](ROTATING_SHELLS.md) and [compressed shells](COMPRESSED_SHELLS.md) study the tradeoff between digit dimension and the number of weights.
 - [Smooth digit weights](CARRY_SMOOTHING.md) explains why near-uniform residue counts can give incorrect sums after changing characteristic.
+- [Prime-power reconstruction](PRIME_POWER_MODES.md) gives optimal mode counts for two Fourier representations and analyzes the cost of explicit moments.
 - [Joint quadratic sums](JOINT_QUADRATIC.md) and [aligned cone comparisons](ALIGNED_CONES.md) give exact local evaluators and identify their remaining costs.
 - [Shared scalar digits](SHARED_SCALAR.md), [Tate recurrences](TATE_RECURRENCE.md) and [changing the interpolation path](JET_PATH.md) examine when mixed terms can be compressed.
 
