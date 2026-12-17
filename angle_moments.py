@@ -15,7 +15,7 @@ def indices(h,K):
             yield (i,)+rest
 
 
-def batch(K,J,angles,bs):
+def batch(K,J,angles,bs,*,sweep=None):
     h,n = len(bs),len(angles[0])
     assert len(angles)==h and K>=1 and K<len(Series(1).c)
     assert all(len(row)==n and all(f.c[0]==pow(5,i+j+1,P)
@@ -39,6 +39,22 @@ def batch(K,J,angles,bs):
                 for j,a in enumerate(c):
                     out[d][j] = (out[d][j]+scale*a)%P
         return out
+    # Each nontrivial row of a single-axis translation needs a+1 entries.
+    dense = comb(K+2*h,2*h)
+    sparse = h*(comb(K+h,h+1)+comb(K+h-1,h))
+    if sweep is None:
+        sweep = sparse < dense
+    axes = []
+    if sweep:
+        for j in range(h):
+            axis = []
+            for t in reversed(range(len(ids))):
+                alpha = ids[t]
+                a = alpha[j]
+                if a:
+                    axis.append((t,a,[pos[alpha[:j]+(b,)+alpha[j+1:]] for b in range(a+1)]))
+            axes.append(axis)
+        assert sum(len(row) for axis in axes for _,_,row in axis)==sparse
     # Translation matrices for one scalar coordinate are triangular.
     states = {(0,0,0):[one]+[zero]*(len(ids)-1)}
     peak = 1
@@ -47,10 +63,12 @@ def batch(K,J,angles,bs):
         @lru_cache(None)
         def transitions(x):
             if x==0:
-                return [[(j,one)] for j in range(len(ids))]
+                return []
             shifts = [u**x for u in normalized]
             factors = [{(a,b):tuple((comb(a,b)*v**b*(v-1)**(a-b)).c[:K+1])
                         for a in range(K+1) for b in range(a+1)} for v in shifts]
+            if sweep:
+                return factors
             rows = []
             for alpha in ids:
                 row = []
@@ -72,15 +90,31 @@ def batch(K,J,angles,bs):
                 if key not in out:
                     out[key] = [zero]*len(ids)
                 dest = out[key]
-                for j,row in enumerate(transitions(x)):
-                    val = list(dest[j])
-                    for l,c in row:
-                        if mom[l]==zero:
-                            continue
-                        delta = mom[l] if x==0 else mul(mom[l],c)
-                        for t in range(sum(ids[j]),K+1):
-                            val[t] = (val[t]+delta[t])%P
-                    dest[j] = tuple(val)
+                change = transitions(x)
+                if x and not sweep:
+                    for j,row in enumerate(change):
+                        val = list(dest[j])
+                        for l,c in row:
+                            if mom[l]==zero:
+                                continue
+                            delta = mul(mom[l],c)
+                            for t in range(sum(ids[j]),K+1):
+                                val[t] = (val[t]+delta[t])%P
+                        dest[j] = tuple(val)
+                    continue
+                work = mom[:]
+                for axis,factors in zip(axes,change):
+                    for j,a,indices_in_row in axis:
+                        val = [0]*(K+1)
+                        for b,l in enumerate(indices_in_row):
+                            if work[l]==zero:
+                                continue
+                            delta = mul(work[l],factors[a,b])
+                            for t in range(sum(ids[j]),K+1):
+                                val[t] = (val[t]+delta[t])%P
+                        work[j] = tuple(val)
+                for j,row in enumerate(work):
+                    dest[j] = tuple((x1+x2)%P for x1,x2 in zip(dest[j],row))
         states = out
         peak = max(peak,len(states))
     total = [0]*(K+1)

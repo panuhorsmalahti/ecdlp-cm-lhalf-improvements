@@ -1,0 +1,26 @@
+j0
+stride h L b matrix rank: 1 2 3 5 10 10
+same-norm witness: rank, half norm, degree, size: 2 54 6 2
+stride h L b matrix rank: 2 2 2 3 6 6
+same-norm witness: rank, half norm, degree, size: 2 24 4 2
+stride h L b matrix rank: 1 3 3 5 20 20
+same-norm witness: rank, half norm, degree, size: 5 14 6 5
+stride h L b matrix rank: 1 3 2 2 10 7
+same-norm witness: rank, half norm, degree, size: 3 24 4 3
+K h dense pairs sweep pairs: 2 3 28 27
+K h dense pairs sweep pairs: 4 2 70 60
+K h dense pairs sweep pairs: 5 3 462 315
+K h dense pairs sweep pairs: 6 4 3003 1512
+j1728
+stride h L b matrix rank: 1 2 3 5 10 10
+same-norm witness: rank, half norm, degree, size: 2 54 6 2
+stride h L b matrix rank: 2 2 2 3 6 6
+same-norm witness: rank, half norm, degree, size: 2 24 4 2
+stride h L b matrix rank: 1 3 3 5 20 20
+same-norm witness: rank, half norm, degree, size: 5 14 6 5
+stride h L b matrix rank: 1 3 2 2 10 7
+same-norm witness: rank, half norm, degree, size: 3 24 4 3
+K h dense pairs sweep pairs: 2 3 28 27
+K h dense pairs sweep pairs: 4 2 70 60
+K h dense pairs sweep pairs: 5 3 462 315
+K h dense pairs sweep pairs: 6 4 3003 1512
